@@ -1,0 +1,39 @@
+---
+import Container from "../components/ui/Container.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { pageTitles, site } from "../lib/site";
+import { whatsappHref } from "../utils/whatsapp";
+
+const whatsapp = whatsappHref(site.whatsappMessage);
+---
+
+<MainLayout
+  title={pageTitles.contact}
+  description="Hubungi tim botani Flora untuk konsultasi perawatan tanaman."
+>
+  <main class="pb-20">
+    <Container>
+      <article class="mt-10 max-w-xl lg:mt-14">
+        <p class="text-sm font-semibold text-mint-accent">{pageTitles.home}.</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          {pageTitles.contact}
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-muted-text">
+          Hubungi tim botani kami kapan saja untuk konsultasi perawatan.
+        </p>
+        {whatsapp ? (
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint-accent-dark"
+          >
+            Chat WhatsApp
+          </a>
+        ) : (
+          <p class="mt-6 text-sm text-muted-text">WhatsApp belum tersedia.</p>
+        )}
+      </article>
+    </Container>
+  </main>
+</MainLayout>

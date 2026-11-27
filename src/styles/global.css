@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Luna ITC", serif;
+  --color-mint-bg: #e3ecea;
+  --color-mint-accent: #238262;
+  --color-mint-accent-dark: #1b6a4f;
+  --color-dark-text: #1a2220;
+  --color-muted-text: #687572;
+}
+
+@font-face {
+  font-family: "Luna ITC";
+  src: url("/fonts/LunaITCRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-mint-bg);
+    color: var(--color-dark-text);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-mint-accent);
+    outline-offset: 2px;
+  }
+
+  summary.menu-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  h1,
+  .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+
+.plant-stage {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.plant-stage-card {
+  position: absolute;
+  overflow: visible;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 22px 45px -15px rgb(20 40 35 / 8%);
+  opacity: 0;
+  user-select: none;
+  transition:
+    left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    box-shadow 0.4s ease;
+}
+
+.plant-visual-wrap {
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8faf9;
+  border-radius: 1rem;
+  transform: translateX(-50%);
+  transition:
+    top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-content,
+.thumb-content {
+  transition:
+    opacity 0.42s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slide-dot] {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-dark-text) 20%, transparent);
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+[data-slide-dot][aria-current="true"] {
+  width: 1.75rem;
+  background: var(--color-mint-accent);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+}
+
+[data-category][aria-pressed="true"] {
+  border-color: var(--color-mint-accent);
+  background: #fff;
+  font-weight: 600;
+  color: var(--color-mint-accent);
+}
+
+[data-care][aria-pressed="true"] {
+  background: var(--color-mint-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+[data-gift][aria-pressed="true"] {
+  border-color: var(--color-mint-accent);
+  background: var(--color-mint-bg);
+}
+
+[data-gift][aria-pressed="true"] [data-gift-step] {
+  color: var(--color-mint-accent);
+}
+
+.nav-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.nav-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(26 34 32 / 35%);
+  opacity: 0;
+}
+
+.nav-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  height: 100%;
+  width: min(20rem, 86vw);
+  flex-direction: column;
+  background: #fff;
+  padding: 1.5rem 1.5rem 2rem;
+  box-shadow: -16px 0 40px rgb(20 40 35 / 12%);
+  transform: translateX(1.75rem);
+  opacity: 0;
+}
+
+.nav-drawer[open] .nav-drawer-backdrop {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.nav-drawer[open] .nav-drawer-panel {
+  transform: translateX(0);
+  opacity: 1;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+@starting-style {
+  .nav-drawer[open] .nav-drawer-backdrop {
+    opacity: 0;
+  }
+
+  .nav-drawer[open] .nav-drawer-panel {
+    transform: translateX(1.75rem);
+    opacity: 0;
+  }
+}
+
+body:has(.nav-drawer[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plant-stage-card,
+  .plant-visual-wrap,
+  .featured-content,
+  .thumb-content,
+  [data-slide-dot],
+  .nav-drawer-backdrop,
+  .nav-drawer-panel {
+    transition: none;
+  }
+}

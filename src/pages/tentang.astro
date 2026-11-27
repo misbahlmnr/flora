@@ -1,0 +1,33 @@
+---
+import Container from "../components/ui/Container.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { pageTitles } from "../lib/site";
+import { routes } from "../lib/routes";
+---
+
+<MainLayout
+  title={pageTitles.about}
+  description="Flora mengumpulkan tanaman hias yang mudah dirawat dan membantu membersihkan udara."
+>
+  <main class="pb-20">
+    <Container>
+      <article class="mt-10 max-w-xl lg:mt-14">
+        <p class="text-sm font-semibold text-mint-accent">{pageTitles.home}.</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          {pageTitles.about}
+        </h1>
+        <p class="mt-4 text-sm leading-relaxed text-muted-text">
+          Flora mengumpulkan tanaman hias yang mudah hidup di dalam rumah. Lima
+          tanaman di halaman depan adalah yang kami taruh lebih dulu di sebuah
+          ruangan: perawatannya ringan, dan daunnya membantu membersihkan udara.
+        </p>
+        <a
+          href={routes.catalog}
+          class="mt-6 inline-flex text-sm font-bold text-dark-text hover:text-mint-accent"
+        >
+          Lihat katalog →
+        </a>
+      </article>
+    </Container>
+  </main>
+</MainLayout>

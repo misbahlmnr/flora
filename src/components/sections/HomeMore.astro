@@ -1,0 +1,852 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import leaf from "../../assets/images/banner-leaf.jpg";
+import pots from "../../assets/images/banner-pots.jpg";
+import sprout from "../../assets/images/banner-sprout.jpg";
+import cactus from "../../assets/images/banner-cactus.jpg";
+import gift from "../../assets/images/banner-gift.jpg";
+import best from "../../assets/images/crassula-ovata.jpg";
+import quality from "../../assets/images/dracaena-trifasciata.jpg";
+import Container from "../ui/Container.astro";
+import { type Product } from "../../lib/products";
+import { routes } from "../../lib/routes";
+import { site } from "../../lib/site";
+import { whatsappHref } from "../../utils/whatsapp";
+
+interface Props {
+  products: Product[];
+}
+
+const { products } = Astro.props;
+const orderHref = whatsappHref(site.orderMessage) ?? routes.contact;
+const canChat = orderHref.startsWith("http");
+const careGuide = [
+  {
+    icon: "lucide:sun",
+    label: "Cahaya",
+    title: "Cahaya terang tidak langsung",
+    note: "Dekat jendela",
+    text: "Taruh di area yang terang, tetapi jangan kena matahari siang langsung agar ujung daun tidak kering.",
+    badge: "Tips cahaya",
+    caption:
+      "Dekat jendela bertirai tipis memberi cahaya terang yang lembut sepanjang pagi.",
+    image: leaf,
+    imageAlt: "Tanaman daun di cahaya lembut.",
+  },
+  {
+    icon: "lucide:droplets",
+    label: "Air",
+    title: "Siram setelah media mengering",
+    note: "Cek lapisan atas",
+    text: "Biarkan lapisan atas tanah mengering sebelum disiram lagi. Jadwal tiap tanaman ada di halaman detailnya.",
+    badge: "Tips penyiraman",
+    caption:
+      "Cek permukaan media tanam. Siram merata hanya saat lapisan atas sudah kering.",
+    image: sprout,
+    imageAlt: "Tanaman muda yang baru disiram.",
+  },
+  {
+    icon: "lucide:house",
+    label: "Penempatan",
+    title: "Penempatan bebas angin AC",
+    note: "Pot berpori",
+    text: "Pilih sudut yang tidak pengap dan tidak kena hembusan AC. Pot berpori membantu akar tetap seimbang.",
+    badge: "Tips penempatan",
+    caption:
+      "Pot berpori membantu penguapan alami dan menjaga akar tetap bernapas.",
+    image: pots,
+    imageAlt: "Pot tanaman di sudut ruangan.",
+  },
+];
+const giftStates = [
+  {
+    step: "01. Ruang",
+    label: "Meja dan sudut",
+    title: "Tanaman sehat dan pot sesuai ruang",
+    badge: "Keramik dan terracotta",
+    text: "Dipilih yang mudah hidup di dalam rumah, dengan daun segar dan akar yang tidak tergenang. Ukuran pot bisa disesuaikan, dari meja kecil sampai sudut lantai.",
+    photoTag: "Pot meja dan sudut ruang",
+    photoCaption: "Ukuran pot untuk meja kerja sampai sudut ruang tamu.",
+    image: gift,
+    imageAlt: "Tanaman hias dalam pot di ruang tamu.",
+  },
+  {
+    step: "02. Kemasan",
+    label: "Paket kado",
+    title: "Kemasan kotak kado",
+    badge: "Siap dikirim",
+    text: "Dikemas rapi supaya media tanam tidak tumpah di perjalanan, lengkap dengan catatan perawatan untuk penerima.",
+    photoTag: "Siap jadi kado",
+    photoCaption: "Dikemas agar tanaman tiba segar di tangan penerima.",
+    image: cactus,
+    imageAlt: "Kaktus dalam pot, siap dijadikan kado.",
+  },
+  {
+    step: "03. Personal",
+    label: "Kartu ucapan",
+    title: "Kartu ucapan dan panduan rawat",
+    badge: "Bisa diminta",
+    text: "Sertakan kalimat ucapan saat memesan, beserta panduan singkat cahaya dan siram agar mudah dirawat.",
+    photoTag: "Sentuhan personal",
+    photoCaption: "Pesan ucapan bisa disertakan bersama panduan rawat.",
+    image: best,
+    imageAlt: "Sukulen dalam pot kecil.",
+  },
+];
+const preferred = ["Sukulen", "Dalam ruangan", "Tanaman rumah", "Kaktus"];
+const present = new Set(
+  products.flatMap((product) =>
+    product.data.category ? [product.data.category] : [],
+  ),
+);
+const categories = ["Semua", ...preferred.filter((name) => present.has(name))];
+---
+
+<div data-home-more>
+  <section class="bg-[#f6f6f6] py-12 md:py-16" aria-label="Koleksi">
+    <Container>
+      <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-12">
+        <a
+          href={routes.catalog}
+          class="group relative flex h-48 items-center justify-end overflow-hidden rounded-3xl px-6 sm:h-52 sm:px-8 md:col-span-6"
+        >
+          <Image
+            src={best}
+            alt=""
+            widths={[600, 900]}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 bg-gradient-to-r from-black/15 via-black/35 to-black/70"></span>
+          <span class="relative z-10 w-3/5 text-right sm:w-1/2">
+            <span class="block font-serif text-lg text-white sm:text-xl">
+              Pilihan minggu ini
+            </span>
+            <span class="mt-2 inline-block rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white">
+              Lihat katalog
+            </span>
+          </span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-4 md:col-span-6">
+          <a
+            href={routes.catalog}
+            class="group relative flex h-48 items-center justify-center overflow-hidden rounded-3xl p-4 text-center sm:h-52"
+          >
+            <Image
+              src={leaf}
+              alt=""
+              widths={[500, 800]}
+              sizes="25vw"
+              class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute inset-0 bg-black/35"></span>
+            <span class="relative z-10 rounded-2xl bg-white/85 px-3.5 py-2">
+              <span class="block font-serif text-base text-dark-text sm:text-lg">
+                Tanaman dalam ruangan
+              </span>
+              <span class="mt-0.5 block text-[11px] font-medium text-muted-text">
+                Daun lebar
+              </span>
+            </span>
+          </a>
+          <a
+            href={routes.catalog}
+            class="group relative flex h-48 items-center justify-end overflow-hidden rounded-3xl p-4 sm:h-52"
+          >
+            <Image
+              src={pots}
+              alt=""
+              widths={[500, 800]}
+              sizes="25vw"
+              class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute inset-0 bg-gradient-to-l from-black/65 via-black/15 to-transparent"></span>
+            <span class="vertical-text relative z-10 pr-1 font-serif text-xs tracking-wide text-white">
+              Pot musim panas
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12">
+        <a
+          href={routes.product("dracaena-trifasciata")}
+          class="group relative flex h-48 items-center justify-start overflow-hidden rounded-3xl px-4 md:col-span-3"
+        >
+          <Image
+            src={quality}
+            alt=""
+            widths={[400, 700]}
+            sizes="25vw"
+            class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/15 to-transparent"></span>
+          <span class="vertical-text relative z-10 rotate-180 pl-1 font-serif text-xs tracking-wide text-white">
+            Tanaman berkualitas
+          </span>
+        </a>
+        <a
+          href={routes.catalog}
+          class="group relative flex h-48 items-center justify-center overflow-hidden rounded-3xl p-4 text-center md:col-span-3"
+        >
+          <Image
+            src={sprout}
+            alt=""
+            widths={[400, 700]}
+            sizes="25vw"
+            class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 bg-black/40"></span>
+          <span class="relative z-10 rounded-2xl bg-white/85 px-3 py-1.5">
+            <span class="block font-serif text-base text-dark-text">
+              Sukulen
+            </span>
+            <span class="block text-[11px] font-medium text-muted-text">
+              Mudah dirawat
+            </span>
+          </span>
+        </a>
+        <a
+          href={routes.product("browningia-hertlingiana")}
+          class="group relative flex h-48 items-center justify-start overflow-hidden rounded-3xl px-6 sm:col-span-2 sm:px-8 md:col-span-6"
+        >
+          <Image
+            src={cactus}
+            alt=""
+            widths={[600, 1000]}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <span class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></span>
+          <span class="relative z-10 w-3/5 sm:w-1/2">
+            <span class="block font-serif text-lg text-white sm:text-xl">
+              Populer
+            </span>
+            <span class="mt-1 block text-[11px] text-white/80">
+              Koleksi kaktus
+            </span>
+          </span>
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <section id="produk" class="bg-white py-12 md:py-16">
+    <Container>
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-xl text-dark-text sm:text-2xl">
+            Produk pilihan
+          </h2>
+          <p class="mt-1 text-xs text-muted-text">
+            Pilih kategori, lalu buka tanaman yang cocok.
+          </p>
+        </div>
+        <a
+          href={routes.catalog}
+          class="text-xs font-medium text-mint-accent hover:underline"
+        >
+          Lihat semua
+        </a>
+      </div>
+
+      <div class="mb-6 flex items-center gap-3">
+        <div
+          class="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5"
+          role="group"
+          aria-label="Kategori tanaman"
+        >
+          {categories.map((name) => (
+            <button
+              type="button"
+              class="rounded-xl border border-transparent bg-[#f6f6f6] px-4 py-2.5 text-center text-xs font-medium text-muted-text"
+              data-category={name}
+              aria-pressed={name === "Semua" ? "true" : "false"}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div class="hidden gap-2 sm:flex">
+          <button
+            type="button"
+            class="flex h-7 w-7 items-center justify-center rounded-full bg-mint-accent text-white hover:bg-mint-accent-dark"
+            data-cat-prev
+            aria-label="Kategori sebelumnya"
+          >
+            <Icon
+              name="lucide:arrow-left"
+              class="h-3.5 w-3.5"
+              aria-hidden="true"
+            />
+          </button>
+          <button
+            type="button"
+            class="flex h-7 w-7 items-center justify-center rounded-full bg-mint-accent text-white hover:bg-mint-accent-dark"
+            data-cat-next
+            aria-label="Kategori berikutnya"
+          >
+            <Icon
+              name="lucide:arrow-right"
+              class="h-3.5 w-3.5"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((product) => (
+          <li data-product={product.data.category}>
+            <a href={routes.product(product.id)} class="group block">
+              <span class="relative block aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#f3f3f3]">
+                <Image
+                  src={product.data.image}
+                  alt=""
+                  widths={[320, 640]}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-mint-accent px-2 py-0.5 text-[10px] font-semibold text-white">
+                  {product.data.care}
+                </span>
+              </span>
+              <span class="block pt-3 text-center text-xs font-medium text-dark-text group-hover:text-mint-accent">
+                {product.data.title}
+              </span>
+              <span class="mt-1 block text-center text-[11px] text-muted-text">
+                {product.data.category}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-center text-sm text-muted-text" data-empty hidden>
+        Belum ada tanaman di kategori ini.
+      </p>
+    </Container>
+  </section>
+
+  <section
+    id="perawatan"
+    class="bg-[#f6f6f6] py-16 md:py-24"
+    aria-labelledby="perawatan-judul"
+  >
+    <Container>
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <div class="mb-6">
+            <p class="mb-3 inline-flex rounded-lg bg-mint-bg px-3 py-1 text-xs font-semibold tracking-wide text-mint-accent uppercase">
+              Panduan pemula
+            </p>
+            <h2
+              id="perawatan-judul"
+              class="font-serif text-[34px] leading-[1.15] text-dark-text sm:text-[40px]"
+            >
+              Dasar perawatan
+            </h2>
+            <p class="mt-3 text-[15px] leading-relaxed text-muted-text">
+              Tiga kebiasaan sederhana agar tanaman tetap segar di dalam
+              ruangan. Detail siram ada di tiap halaman tanaman.
+            </p>
+          </div>
+          <div
+            class="mb-5 inline-flex w-full self-start rounded-2xl border border-dark-text/6 bg-white p-1.5 sm:w-auto"
+            role="tablist"
+            aria-label="Pilih topik perawatan"
+          >
+            {careGuide.map((item, index) => (
+              <button
+                type="button"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13.5px] font-medium text-muted-text transition hover:text-dark-text sm:flex-initial"
+                data-care={index}
+                data-title={item.title}
+                data-note={item.note}
+                data-text={item.text}
+                data-badge={item.badge}
+                data-step={`${String(index + 1).padStart(2, "0")} / 03`}
+                data-caption={item.caption}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <Icon
+                  name={item.icon}
+                  class="h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+          <div class="mb-6 rounded-2xl border border-dark-text/6 bg-white p-6 sm:p-7">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-dark-text" data-care-title>
+                {careGuide[0]?.title}
+              </h3>
+              <span
+                class="rounded-lg bg-mint-bg px-2.5 py-1 text-xs font-medium text-mint-accent"
+                data-care-note
+              >
+                {careGuide[0]?.note}
+              </span>
+            </div>
+            <p
+              class="mb-4 text-sm leading-relaxed text-muted-text"
+              data-care-text
+            >
+              {careGuide[0]?.text}
+            </p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dark-text/5 pt-4 text-[12.5px] text-muted-text">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-mint-accent"></span>
+                Cek media sebelum siram
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-mint-accent"></span>
+                Hindari hembusan langsung AC
+              </span>
+            </div>
+          </div>
+          <a
+            href="#keunggulan"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-mint-accent hover:text-mint-accent-dark"
+          >
+            Pilih tanaman yang mudah dirawat
+            <Icon
+              name="lucide:arrow-right"
+              class="h-4 w-4"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-mint-bg shadow-[0_12px_32px_rgb(26_34_32/6%)] sm:aspect-[16/11] lg:aspect-[5/4]">
+            {careGuide.map((item, index) => (
+              <Image
+                src={item.image}
+                alt={item.imageAlt}
+                widths={[600, 1000]}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                data-care-photo={index}
+                hidden={index === 0 ? undefined : true}
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+            ))}
+            <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></span>
+            <div class="absolute right-4 bottom-4 left-4 rounded-xl border border-white/60 bg-white/95 p-4 shadow-sm sm:right-5 sm:bottom-5 sm:left-5">
+              <div class="mb-1 flex items-center justify-between gap-2">
+                <span
+                  class="text-[11px] font-semibold tracking-wider text-mint-accent uppercase"
+                  data-care-badge
+                >
+                  {careGuide[0]?.badge}
+                </span>
+                <span class="text-[11px] text-muted-text" data-care-step>
+                  01 / 03
+                </span>
+              </div>
+              <p
+                class="text-[13.5px] leading-snug font-medium text-dark-text"
+                data-care-caption
+              >
+                {careGuide[0]?.caption}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section
+    id="keunggulan"
+    class="bg-white py-20 md:py-28"
+    aria-labelledby="keunggulan-judul"
+  >
+    <Container>
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6">
+          <div class="relative pb-8 sm:pr-6 sm:pb-10">
+            <div class="relative aspect-square overflow-hidden rounded-3xl bg-[#f6f6f6] shadow-[0_14px_34px_rgb(26_34_32/7%)] sm:aspect-[5/4]">
+              {giftStates.map((item, index) => (
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  widths={[700, 1100]}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  data-gift-photo={index}
+                  hidden={index === 0 ? undefined : true}
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              ))}
+              <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></span>
+              <div class="absolute bottom-4 left-4 pr-28 text-white sm:bottom-5 sm:left-5 sm:pr-44">
+                <span
+                  class="mb-1 inline-block rounded-lg bg-black/45 px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm"
+                  data-gift-tag
+                >
+                  {giftStates[0]?.photoTag}
+                </span>
+                <p
+                  class="text-[13.5px] leading-snug font-medium text-white/95"
+                  data-gift-caption
+                >
+                  {giftStates[0]?.photoCaption}
+                </p>
+              </div>
+            </div>
+            <div class="absolute -bottom-2 right-0 hidden aspect-square w-44 overflow-hidden rounded-2xl border-4 border-white bg-mint-bg shadow-[0_10px_25px_rgb(0_0_0/10%)] sm:block md:w-48">
+              <Image
+                src={pots}
+                alt="Deretan pot tanaman."
+                widths={[400, 600]}
+                sizes="192px"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="absolute top-4 left-4 flex max-w-[240px] items-center gap-2.5 rounded-xl border border-black/4 bg-white/95 px-3.5 py-2.5 shadow-md sm:top-5 sm:left-5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mint-bg text-mint-accent">
+                <Icon name="lucide:check" class="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>
+                <span class="block text-[12.5px] leading-tight font-semibold text-dark-text">
+                  Bisa request kartu ucapan
+                </span>
+                <span class="mt-0.5 block text-[11px] leading-tight text-muted-text">
+                  Ditulis saat memesan
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="mb-3 inline-flex rounded-lg bg-mint-bg px-3 py-1 text-xs font-semibold tracking-wide text-mint-accent uppercase">
+            Kustomisasi dan hadiah
+          </p>
+          <h2
+            id="keunggulan-judul"
+            class="font-serif text-[34px] leading-[1.15] text-dark-text sm:text-[40px]"
+          >
+            Pot, tanaman, dan kado
+          </h2>
+          <p class="mt-3 mb-6 text-[15px] leading-relaxed text-muted-text">
+            Sesuaikan tanaman, pot, dan kemasan sebelum memesan. Pilih salah
+            satu untuk melihat detailnya.
+          </p>
+          <div
+            class="mb-5 grid grid-cols-3 gap-2.5"
+            role="tablist"
+            aria-label="Pilih mode kustomisasi"
+          >
+            {giftStates.map((item, index) => (
+              <button
+                type="button"
+                class="rounded-2xl border border-dark-text/10 bg-white p-3.5 text-left transition hover:border-mint-accent/40"
+                data-gift={index}
+                data-title={item.title}
+                data-badge={item.badge}
+                data-text={item.text}
+                data-tag={item.photoTag}
+                data-caption={item.photoCaption}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <span
+                  class="mb-0.5 block text-[11px] font-semibold tracking-wider text-muted-text uppercase"
+                  data-gift-step
+                >
+                  {item.step}
+                </span>
+                <span class="block text-[13.5px] font-semibold text-dark-text">
+                  {item.label}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div class="mb-7 rounded-2xl border border-dark-text/4 bg-[#f6f6f6] p-5">
+            <div class="mb-2 flex items-start justify-between gap-3">
+              <h3
+                class="text-base font-semibold text-dark-text"
+                data-gift-title
+              >
+                {giftStates[0]?.title}
+              </h3>
+              <span
+                class="shrink-0 rounded-lg border border-dark-text/5 bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-mint-accent"
+                data-gift-badge
+              >
+                {giftStates[0]?.badge}
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed text-muted-text" data-gift-text>
+              {giftStates[0]?.text}
+            </p>
+          </div>
+          <div class="mb-3.5 flex flex-wrap items-center gap-3.5">
+            <a
+              href={orderHref}
+              class="inline-flex items-center gap-2 rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint-accent-dark"
+              target={canChat ? "_blank" : undefined}
+              rel={canChat ? "noopener noreferrer" : undefined}
+            >
+              Mulai rangkai kado
+              <Icon
+                name="lucide:arrow-right"
+                class="h-4 w-4"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href={routes.catalog}
+              class="inline-flex rounded-xl border border-dark-text/10 bg-white px-5 py-2.5 text-xs font-medium text-dark-text transition hover:bg-[#f6f6f6]"
+            >
+              Lihat koleksi tanaman
+            </a>
+          </div>
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted-text">
+            <span>Bisa request kartu ucapan</span>
+            <span aria-hidden="true">·</span>
+            <span>Ukuran pot dikonfirmasi saat pesan</span>
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section
+    id="penawaran"
+    class="bg-[#f6f6f6] py-16 md:py-24"
+    aria-labelledby="penawaran-judul"
+  >
+    <Container>
+      <div class="space-y-6">
+        <div class="grid items-stretch overflow-hidden rounded-3xl border border-dark-text/4 bg-white shadow-[0_10px_30px_rgb(26_34_32/4%)] lg:grid-cols-12">
+          <div class="flex flex-col justify-center p-8 sm:p-10 lg:col-span-6 lg:p-12">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+              <span class="rounded-lg bg-mint-bg px-2.5 py-1 text-[11px] font-semibold tracking-wider text-mint-accent uppercase">
+                Paket siap kirim
+              </span>
+              <span class="text-xs text-muted-text">Mulai dari pot meja</span>
+            </div>
+            <h2
+              id="penawaran-judul"
+              class="font-serif text-[32px] leading-[1.12] text-dark-text sm:text-[40px]"
+            >
+              Kotak kado taman sukulen
+            </h2>
+            <p class="mt-3.5 mb-6 max-w-md text-sm leading-relaxed text-muted-text">
+              Rangkaian sukulen dan kaktus mini dalam pot pilihan. Cocok untuk
+              hadiah pindahan, ulang tahun, atau ucapan terima kasih.
+            </p>
+            <div class="mb-7 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-[#f6f6f6] px-3 py-1 text-xs font-medium text-dark-text">
+                Pot keramik atau terracotta
+              </span>
+              <span class="rounded-lg bg-[#f6f6f6] px-3 py-1 text-xs font-medium text-dark-text">
+                Panduan rawat singkat
+              </span>
+              <span class="rounded-lg bg-[#f6f6f6] px-3 py-1 text-xs font-medium text-dark-text">
+                Kartu ucapan
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={orderHref}
+                class="inline-flex items-center gap-2 rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint-accent-dark"
+                target={canChat ? "_blank" : undefined}
+                rel={canChat ? "noopener noreferrer" : undefined}
+              >
+                Pesan kotak sukulen
+                <Icon
+                  name="lucide:arrow-right"
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="#keunggulan"
+                class="inline-flex rounded-xl bg-[#f6f6f6] px-5 py-2.5 text-xs font-medium text-dark-text transition hover:bg-mint-bg"
+              >
+                Tanya pilihan pot
+              </a>
+            </div>
+          </div>
+          <div class="relative min-h-[280px] bg-mint-bg sm:min-h-[360px] lg:col-span-6">
+            <Image
+              src={cactus}
+              alt="Kotak kado berisi sukulen."
+              widths={[800, 1200]}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section id="lanjut" class="bg-white py-20 md:py-28">
+    <Container>
+      <div
+        id="lanjut"
+        class="flex flex-col gap-6 rounded-3xl border border-mint-accent/15 bg-mint-bg p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div class="max-w-xl">
+          <p class="mb-1.5 text-[11.5px] font-semibold tracking-wider text-mint-accent uppercase">
+            Bantuan pemesanan
+          </p>
+          <h3 class="font-serif text-[28px] leading-[1.18] text-dark-text sm:text-[32px]">
+            Mau kado custom, atau cek stok hari ini?
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-text">
+            Tanya foto tanaman yang tersedia, ukuran pot, atau titip pesan kartu
+            ucapan sebelum pengiriman dijadwalkan.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-2.5 lg:items-end">
+          <a
+            href={orderHref}
+            class="inline-flex w-fit items-center gap-2 rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint-accent-dark"
+            target={canChat ? "_blank" : undefined}
+            rel={canChat ? "noopener noreferrer" : undefined}
+          >
+            <Icon
+              name="lucide:message-circle"
+              class="h-4 w-4"
+              aria-hidden="true"
+            />
+            {canChat
+              ? "Cek stok dan custom lewat WhatsApp"
+              : "Cek stok dan custom"}
+          </a>
+          <p class="text-xs text-muted-text">
+            Konfirmasi stok dan area pengiriman saat pemesanan
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+</div>
+
+<script>
+  const root = document.querySelector("[data-home-more]");
+
+  if (root instanceof HTMLElement && root.dataset.ready !== "true") {
+    root.dataset.ready = "true";
+
+    const pills = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-category]"),
+    ];
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-product]")];
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
+
+    const apply = (name: string) => {
+      let shown = 0;
+
+      for (const card of cards) {
+        const match = name === "Semua" || card.dataset.product === name;
+        card.hidden = !match;
+        if (match) shown += 1;
+      }
+
+      if (empty) empty.hidden = shown > 0;
+
+      for (const pill of pills) {
+        pill.setAttribute(
+          "aria-pressed",
+          String(pill.dataset.category === name),
+        );
+      }
+    };
+
+    for (const pill of pills) {
+      pill.addEventListener("click", () => {
+        apply(pill.dataset.category ?? "Semua");
+      });
+    }
+
+    const step = (direction: number) => {
+      const current = pills.findIndex(
+        (pill) => pill.getAttribute("aria-pressed") === "true",
+      );
+      const next = (current + direction + pills.length) % pills.length;
+      const name = pills[next]?.dataset.category;
+      if (name) apply(name);
+    };
+
+    root
+      .querySelector("[data-cat-prev]")
+      ?.addEventListener("click", () => step(-1));
+    root
+      .querySelector("[data-cat-next]")
+      ?.addEventListener("click", () => step(1));
+
+    const careTabs = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-care]"),
+    ];
+    const carePhotos = [
+      ...root.querySelectorAll<HTMLElement>("[data-care-photo]"),
+    ];
+    const careTitle = root.querySelector<HTMLElement>("[data-care-title]");
+    const careNote = root.querySelector<HTMLElement>("[data-care-note]");
+    const careText = root.querySelector<HTMLElement>("[data-care-text]");
+    const careBadge = root.querySelector<HTMLElement>("[data-care-badge]");
+    const careStep = root.querySelector<HTMLElement>("[data-care-step]");
+    const careCaption = root.querySelector<HTMLElement>("[data-care-caption]");
+
+    const showCare = (index: number) => {
+      careTabs.forEach((tab, tabIndex) => {
+        tab.setAttribute("aria-pressed", String(tabIndex === index));
+      });
+      carePhotos.forEach((photo, photoIndex) => {
+        photo.hidden = photoIndex !== index;
+      });
+
+      const tab = careTabs[index];
+      if (!tab) return;
+      if (careTitle) careTitle.textContent = tab.dataset.title ?? "";
+      if (careNote) careNote.textContent = tab.dataset.note ?? "";
+      if (careText) careText.textContent = tab.dataset.text ?? "";
+      if (careBadge) careBadge.textContent = tab.dataset.badge ?? "";
+      if (careStep) careStep.textContent = tab.dataset.step ?? "";
+      if (careCaption) careCaption.textContent = tab.dataset.caption ?? "";
+    };
+
+    careTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showCare(index));
+    });
+
+    const giftTabs = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-gift]"),
+    ];
+    const giftPhotos = [
+      ...root.querySelectorAll<HTMLElement>("[data-gift-photo]"),
+    ];
+    const giftTitle = root.querySelector<HTMLElement>("[data-gift-title]");
+    const giftBadge = root.querySelector<HTMLElement>("[data-gift-badge]");
+    const giftText = root.querySelector<HTMLElement>("[data-gift-text]");
+    const giftTag = root.querySelector<HTMLElement>("[data-gift-tag]");
+    const giftCaption = root.querySelector<HTMLElement>("[data-gift-caption]");
+
+    const showGift = (index: number) => {
+      giftTabs.forEach((tab, tabIndex) => {
+        tab.setAttribute("aria-pressed", String(tabIndex === index));
+      });
+      giftPhotos.forEach((photo, photoIndex) => {
+        photo.hidden = photoIndex !== index;
+      });
+
+      const tab = giftTabs[index];
+      if (!tab) return;
+      if (giftTitle) giftTitle.textContent = tab.dataset.title ?? "";
+      if (giftBadge) giftBadge.textContent = tab.dataset.badge ?? "";
+      if (giftText) giftText.textContent = tab.dataset.text ?? "";
+      if (giftTag) giftTag.textContent = tab.dataset.tag ?? "";
+      if (giftCaption) giftCaption.textContent = tab.dataset.caption ?? "";
+    };
+
+    giftTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showGift(index));
+    });
+  }
+</script>

@@ -1,0 +1,128 @@
+---
+import { Icon } from "astro-icon/components";
+import Container from "../ui/Container.astro";
+import WhatsAppLink from "../ui/WhatsAppLink.astro";
+import { routes } from "../../lib/routes";
+import { pageTitles, site } from "../../lib/site";
+
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: routes.home, label: "Beranda" },
+  { href: routes.catalog, label: pageTitles.catalog },
+  { href: routes.about, label: pageTitles.about },
+  { href: routes.contact, label: pageTitles.contact },
+];
+
+function isCurrent(href: string) {
+  if (href === routes.home) return pathname === routes.home;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="relative z-50 pt-3 sm:pt-4">
+  <Container>
+    <div class="flex items-center justify-between py-2">
+      <a
+        href={routes.home}
+        class="hidden w-24 text-xs font-bold tracking-widest text-mint-accent uppercase lg:block"
+      >
+        {site.name}.
+      </a>
+      <a
+        href={routes.home}
+        class="text-lg font-extrabold tracking-tight text-dark-text lg:hidden"
+      >
+        {site.name}.
+      </a>
+
+      <nav
+        class="hidden items-center gap-7 text-[13px] font-medium text-dark-text/80 md:flex lg:gap-9"
+        aria-label="Utama"
+      >
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "transition hover:text-mint-accent",
+              isCurrent(link.href) && "font-semibold text-dark-text",
+            ]}
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2 text-dark-text">
+        <details class="nav-drawer md:hidden">
+          <summary class="menu-summary cursor-pointer list-none rounded-full p-2 hover:bg-white/60">
+            <Icon
+              name="lucide:menu"
+              class="h-[18px] w-[18px]"
+              aria-hidden="true"
+            />
+            <span class="sr-only">Menu</span>
+          </summary>
+          <div class="nav-drawer-layer">
+            <button
+              type="button"
+              class="nav-drawer-backdrop"
+              data-close-drawer
+              aria-label="Tutup menu"
+            >
+            </button>
+            <nav class="nav-drawer-panel" aria-label="Utama">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-3xl text-dark-text">{site.name}.</span>
+                <button
+                  type="button"
+                  class="rounded-full p-2 text-dark-text hover:bg-mint-bg"
+                  data-close-drawer
+                  aria-label="Tutup"
+                >
+                  <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+              <ul class="mt-10 space-y-1">
+                {links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class:list={[
+                        "block rounded-xl px-3 py-3 text-lg text-dark-text hover:bg-mint-bg",
+                        isCurrent(link.href) && "bg-mint-bg font-semibold text-mint-accent",
+                      ]}
+                      aria-current={isCurrent(link.href) ? "page" : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </details>
+
+        <WhatsAppLink
+          message={site.whatsappMessage}
+          class="rounded-full p-2 transition hover:bg-white/60"
+        />
+      </div>
+    </div>
+  </Container>
+</header>
+
+<script>
+  document.querySelectorAll(".nav-drawer").forEach((drawer) => {
+    if (!(drawer instanceof HTMLDetailsElement)) return;
+    if (drawer.dataset.ready === "true") return;
+
+    drawer.dataset.ready = "true";
+    drawer.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("[data-close-drawer]")) drawer.open = false;
+    });
+  });
+</script>

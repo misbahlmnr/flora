@@ -1,0 +1,31 @@
+---
+import { Icon } from "astro-icon/components";
+import { routes } from "../../lib/routes";
+import { site } from "../../lib/site";
+import { whatsappHref } from "../../utils/whatsapp";
+
+interface Props {
+  message: string;
+  class?: string;
+}
+
+const { message, class: className } = Astro.props;
+const href = whatsappHref(message);
+---
+
+<a
+  href={href ?? routes.contact}
+  class={className}
+  aria-label={href ? "WhatsApp" : "Kontak"}
+  target={href ? "_blank" : undefined}
+  rel={href ? "noopener noreferrer" : undefined}
+>
+  <slot>
+    <Icon
+      name="lucide:message-circle"
+      class="h-[18px] w-[18px]"
+      aria-hidden="true"
+    />
+  </slot>
+  {href ? <span class="sr-only">{site.name} di WhatsApp</span> : null}
+</a>

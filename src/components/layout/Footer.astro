@@ -1,0 +1,38 @@
+---
+import Container from "../ui/Container.astro";
+import { routes } from "../../lib/routes";
+import { pageTitles, site } from "../../lib/site";
+
+const year = 2026;
+---
+
+<footer class="border-t border-dark-text/10 bg-white py-12 md:py-14">
+  <Container>
+    <div class="grid w-full gap-8 text-xs text-muted-text lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="text-sm font-semibold text-dark-text">{site.name}</p>
+      <p class="mt-2 max-w-xs leading-relaxed">
+        Tanya stok, kado custom, dan perawatan lewat halaman Kontak.
+      </p>
+      <p class="mt-3">© {year}</p>
+    </div>
+    <dl class="space-y-3.5 lg:col-span-5">
+      <div>
+        <dt class="font-semibold text-dark-text">Jam layanan</dt>
+        <dd class="mt-1">{site.serviceHours}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-dark-text">Pengiriman</dt>
+        <dd class="mt-1">{site.delivery}</dd>
+      </div>
+    </dl>
+    <nav class="flex flex-col gap-2 sm:items-end lg:col-span-2" aria-label="Bawah">
+      <a href={routes.catalog} class="hover:text-mint-accent">{pageTitles.catalog}</a>
+      <a href={routes.about} class="hover:text-mint-accent">{pageTitles.about}</a>
+      <a href={routes.contact} class="font-semibold text-mint-accent hover:underline">
+        {pageTitles.contact}
+      </a>
+    </nav>
+    </div>
+  </Container>
+</footer>

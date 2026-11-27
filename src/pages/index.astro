@@ -1,0 +1,45 @@
+---
+import Container from "../components/ui/Container.astro";
+import HomeMore from "../components/sections/HomeMore.astro";
+import PlantStage from "../components/sections/PlantStage.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { getProducts } from "../lib/products";
+import { pageTitles, site } from "../lib/site";
+
+const plants = (await getProducts()).slice(0, 5);
+---
+
+<MainLayout title={pageTitles.home} description={site.description}>
+  <main>
+    <div class="bg-mint-bg pb-16">
+      <Container>
+        <section class="mt-8 sm:mt-11 sm:pl-[19rem] lg:mt-14 lg:pl-[25%]">
+          <div class="grid grid-cols-1 items-start gap-5 md:grid-cols-12 md:gap-8">
+            <div class="space-y-2.5 md:col-span-6">
+              <p class="text-sm font-semibold tracking-tight text-mint-accent sm:text-[15px]">
+                {pageTitles.home}.
+              </p>
+              <h1 class="text-3xl leading-[1.12] font-bold tracking-tight text-dark-text sm:text-4xl lg:text-[46px]">
+                Dunia
+                <br />
+                tanaman
+              </h1>
+            </div>
+            <div class="md:col-span-6 md:pt-7">
+              <p class="max-w-[290px] text-xs leading-[1.75] text-muted-text sm:text-[13.5px]">
+                {site.description}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {plants.length === 0 ? (
+          <p class="mt-10 text-sm text-muted-text">Belum ada produk.</p>
+        ) : (
+          <PlantStage plants={plants} />
+        )}
+      </Container>
+    </div>
+    <HomeMore products={plants} />
+  </main>
+</MainLayout>
