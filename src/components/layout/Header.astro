@@ -54,7 +54,7 @@ function isCurrent(href: string) {
         <button
           type="button"
           id="menu-toggle-btn"
-          class="group relative z-50 flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full p-2 transition hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-mint-accent md:hidden"
+          class="group relative z-[60] flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full p-2 transition hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-mint-accent md:hidden"
           aria-label="Menu navigasi"
           aria-expanded="false"
           aria-controls="mobile-drawer-panel"
@@ -205,6 +205,10 @@ function isCurrent(href: string) {
     function setDrawer(open: boolean) {
       isOpen = open;
       toggleBtn?.setAttribute("aria-expanded", String(open));
+      toggleBtn?.setAttribute(
+        "aria-label",
+        open ? "Tutup menu" : "Menu navigasi",
+      );
       toggleBtn?.classList.toggle("is-active", open);
       drawerLayer?.classList.toggle("is-open", open);
       drawerLayer?.setAttribute("aria-hidden", String(!open));
