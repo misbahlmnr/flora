@@ -1,7 +1,5 @@
 ---
-import { Icon } from "astro-icon/components";
 import Container from "../ui/Container.astro";
-import WhatsAppLink from "../ui/WhatsAppLink.astro";
 import { routes } from "../../lib/routes";
 import { pageTitles, site } from "../../lib/site";
 
@@ -23,106 +21,233 @@ function isCurrent(href: string) {
 <header class="relative z-50 pt-3 sm:pt-4">
   <Container>
     <div class="flex items-center justify-between py-2">
+      <!-- Logo using local font (Luna ITC) -->
       <a
         href={routes.home}
-        class="hidden w-24 text-xs font-bold tracking-widest text-mint-accent uppercase lg:block"
+        class="font-serif text-2xl tracking-tight text-dark-text transition duration-200 hover:text-mint-accent sm:text-3xl"
       >
-        {site.name}.
-      </a>
-      <a
-        href={routes.home}
-        class="text-lg font-extrabold tracking-tight text-dark-text lg:hidden"
-      >
-        {site.name}.
+        {site.name}
+        <span class="text-mint-accent">.</span>
       </a>
 
-      <nav
-        class="hidden items-center gap-7 text-[13px] font-medium text-dark-text/80 md:flex lg:gap-9"
-        aria-label="Utama"
-      >
-        {links.map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              "transition hover:text-mint-accent",
-              isCurrent(link.href) && "font-semibold text-dark-text",
-            ]}
-            aria-current={isCurrent(link.href) ? "page" : undefined}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-
-      <div class="flex items-center gap-2 text-dark-text">
-        <details class="nav-drawer md:hidden">
-          <summary class="menu-summary cursor-pointer list-none rounded-full p-2 hover:bg-white/60">
-            <Icon
-              name="lucide:menu"
-              class="h-[18px] w-[18px]"
-              aria-hidden="true"
-            />
-            <span class="sr-only">Menu</span>
-          </summary>
-          <div class="nav-drawer-layer">
-            <button
-              type="button"
-              class="nav-drawer-backdrop"
-              data-close-drawer
-              aria-label="Tutup menu"
+      <!-- Desktop Nav & Mobile Menu Toggle -->
+      <div class="flex items-center gap-4">
+        <nav
+          class="hidden items-center gap-7 text-[13px] font-medium text-dark-text/80 md:flex lg:gap-9"
+          aria-label="Utama"
+        >
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class:list={[
+                "transition hover:text-mint-accent",
+                isCurrent(link.href) && "font-semibold text-dark-text",
+              ]}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
             >
-            </button>
-            <nav class="nav-drawer-panel" aria-label="Utama">
-              <div class="flex items-center justify-between">
-                <span class="font-serif text-3xl text-dark-text">{site.name}.</span>
-                <button
-                  type="button"
-                  class="rounded-full p-2 text-dark-text hover:bg-mint-bg"
-                  data-close-drawer
-                  aria-label="Tutup"
-                >
-                  <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-              <ul class="mt-10 space-y-1">
-                {links.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      class:list={[
-                        "block rounded-xl px-3 py-3 text-lg text-dark-text hover:bg-mint-bg",
-                        isCurrent(link.href) && "bg-mint-bg font-semibold text-mint-accent",
-                      ]}
-                      aria-current={isCurrent(link.href) ? "page" : undefined}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </details>
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-        <WhatsAppLink
-          message={site.whatsappMessage}
-          class="rounded-full p-2 transition hover:bg-white/60"
-        />
+        <!-- Animated Hamburger Button (Smooth Morph to 'X') -->
+        <button
+          type="button"
+          id="menu-toggle-btn"
+          class="group relative z-50 flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full p-2 transition hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-mint-accent md:hidden"
+          aria-label="Menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-drawer-panel"
+        >
+          <span
+            id="bar-1"
+            class="bar block h-0.5 w-5 rounded-full bg-dark-text"
+          ></span>
+          <span
+            id="bar-2"
+            class="bar block h-0.5 w-5 rounded-full bg-dark-text"
+          ></span>
+          <span
+            id="bar-3"
+            class="bar block h-0.5 w-5 rounded-full bg-dark-text"
+          ></span>
+        </button>
       </div>
     </div>
   </Container>
+
+  <!-- Mobile Drawer Layer (Visibility animated so close is as smooth as open) -->
+  <div
+    id="mobile-drawer-layer"
+    class="fixed inset-0 z-40 md:hidden"
+    aria-hidden="true"
+  >
+    <!-- Backdrop with smooth fade in/out -->
+    <div
+      id="mobile-drawer-backdrop"
+      class="absolute inset-0 bg-dark-text/40 backdrop-blur-xs"
+    ></div>
+
+    <!-- Panel with silky smooth slide in & slide out from right to left -->
+    <nav
+      id="mobile-drawer-panel"
+      class="absolute top-0 right-0 flex h-full w-[min(20rem,86vw)] flex-col justify-between bg-white p-6 shadow-2xl"
+      aria-label="Menu Mobile"
+    >
+      <div>
+        <div class="flex items-center justify-between border-b border-dark-text/8 pb-6">
+          <span class="font-serif text-2xl text-dark-text">
+            {site.name}
+            <span class="text-mint-accent">.</span>
+          </span>
+        </div>
+
+        <ul class="mt-8 space-y-1.5">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "mobile-nav-link block rounded-xl px-4 py-3 text-base text-dark-text transition hover:bg-mint-bg hover:text-mint-accent",
+                  isCurrent(link.href) &&
+                    "bg-mint-bg font-semibold text-mint-accent",
+                ]}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="border-t border-dark-text/8 pt-6 text-xs text-muted-text">
+        <p class="font-medium text-dark-text">{site.name}</p>
+        <p class="mt-1">{site.description}</p>
+      </div>
+    </nav>
+  </div>
 </header>
 
-<script>
-  document.querySelectorAll(".nav-drawer").forEach((drawer) => {
-    if (!(drawer instanceof HTMLDetailsElement)) return;
-    if (drawer.dataset.ready === "true") return;
+<style>
+  /* Hamburger morphing to X with smooth spring curve */
+  .bar {
+    transition:
+      transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 0.25s ease-in-out;
+    transform-origin: center;
+  }
+  #menu-toggle-btn.is-active #bar-1 {
+    transform: translateY(8px) rotate(45deg);
+  }
+  #menu-toggle-btn.is-active #bar-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  #menu-toggle-btn.is-active #bar-3 {
+    transform: translateY(-8px) rotate(-45deg);
+  }
 
-    drawer.dataset.ready = "true";
-    drawer.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      if (target.closest("[data-close-drawer]")) drawer.open = false;
+  /* Drawer Container & Backdrop */
+  #mobile-drawer-layer {
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0.35s ease-in-out;
+  }
+  #mobile-drawer-layer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  #mobile-drawer-backdrop {
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: opacity;
+  }
+  #mobile-drawer-layer.is-open #mobile-drawer-backdrop {
+    opacity: 1;
+  }
+
+  /* Drawer Panel - silky smooth slide in & out */
+  #mobile-drawer-panel {
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: transform;
+  }
+  #mobile-drawer-layer.is-open #mobile-drawer-panel {
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar,
+    #mobile-drawer-layer,
+    #mobile-drawer-backdrop,
+    #mobile-drawer-panel {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initHeaderMenu() {
+    const toggleBtn = document.getElementById("menu-toggle-btn");
+    const drawerLayer = document.getElementById("mobile-drawer-layer");
+    const backdrop = document.getElementById("mobile-drawer-backdrop");
+    const links = document.querySelectorAll(".mobile-nav-link");
+
+    if (!toggleBtn || !drawerLayer || !backdrop) return;
+    if (toggleBtn.dataset.ready === "true") return;
+    toggleBtn.dataset.ready = "true";
+
+    let isOpen = false;
+    let scrollLockTimeout: ReturnType<typeof setTimeout> | null = null;
+
+    function setDrawer(open: boolean) {
+      isOpen = open;
+      toggleBtn?.setAttribute("aria-expanded", String(open));
+      toggleBtn?.classList.toggle("is-active", open);
+      drawerLayer?.classList.toggle("is-open", open);
+      drawerLayer?.setAttribute("aria-hidden", String(!open));
+
+      if (scrollLockTimeout) clearTimeout(scrollLockTimeout);
+
+      if (open) {
+        document.body.classList.add("overflow-hidden");
+      } else {
+        // Unlock scroll after closing slide animation finishes
+        scrollLockTimeout = setTimeout(() => {
+          document.body.classList.remove("overflow-hidden");
+        }, 350);
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      setDrawer(!isOpen);
     });
-  });
+
+    backdrop.addEventListener("click", () => {
+      setDrawer(false);
+    });
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        setDrawer(false);
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) {
+        setDrawer(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768 && isOpen) {
+        setDrawer(false);
+      }
+    });
+  }
+
+  initHeaderMenu();
+  document.addEventListener("astro:page-load", initHeaderMenu);
 </script>

@@ -1,39 +1,215 @@
 ---
+import { Icon } from "astro-icon/components";
 import Container from "../components/ui/Container.astro";
+import WhatsAppIcon from "../components/ui/WhatsAppIcon.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import { pageTitles, site } from "../lib/site";
+import { routes } from "../lib/routes";
 import { whatsappHref } from "../utils/whatsapp";
 
-const whatsapp = whatsappHref(site.whatsappMessage);
+const whatsappGeneral = whatsappHref(site.whatsappMessage);
+const whatsappBeginner = whatsappHref(
+  "Halo Flora, saya pemula dan ingin rekomendasi tanaman yang cocok untuk ruangan saya.",
+);
+const whatsappGift = whatsappHref(
+  "Halo Flora, saya ingin tanya opsi kado custom tanaman dan kartu ucapan.",
+);
+const whatsappCare = whatsappHref(
+  "Halo Flora, saya ingin berkonsultasi mengenai perawatan tanaman hias saya.",
+);
+
+const quickTopics = [
+  {
+    icon: "lucide:sprout",
+    title: "Rekomendasi Pemula",
+    desc: "Tanaman tangguh yang minim perawatan untuk meja kerja atau kamar.",
+    href: whatsappBeginner,
+    badge: "Populer",
+  },
+  {
+    icon: "lucide:gift",
+    title: "Pesanan Kado & Custom",
+    desc: "Kemasan kotak kado cantik lengkap dengan kartu ucapan personal.",
+    href: whatsappGift,
+    badge: "Custom",
+  },
+  {
+    icon: "lucide:help-circle",
+    title: "Konsultasi Perawatan",
+    desc: "Tanya seputar kesehatan daun, jadwal siram, atau kebutuhan pot baru.",
+    href: whatsappCare,
+    badge: "Gratis",
+  },
+];
 ---
 
 <MainLayout
   title={pageTitles.contact}
-  description="Hubungi tim botani Flora untuk konsultasi perawatan tanaman."
+  description="Hubungi tim Flora untuk konsultasi tanaman, pesanan kado, dan cek ketersediaan stok."
+  bodyClass="bg-white"
 >
-  <main class="pb-20">
+  <main class="min-h-screen bg-white pb-24">
     <Container>
-      <article class="mt-10 max-w-xl lg:mt-14">
-        <p class="text-sm font-semibold text-mint-accent">{pageTitles.home}.</p>
-        <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-          {pageTitles.contact}
-        </h1>
-        <p class="mt-4 text-sm leading-relaxed text-muted-text">
-          Hubungi tim botani kami kapan saja untuk konsultasi perawatan.
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="pt-6 sm:pt-8 text-xs text-muted-text">
+        <ol class="flex items-center gap-2">
+          <li>
+            <a href={routes.home} class="hover:text-mint-accent transition">
+              Beranda
+            </a>
+          </li>
+          <li aria-hidden="true" class="text-dark-text/30">
+            /
+          </li>
+          <li class="font-medium text-dark-text" aria-current="page">
+            {pageTitles.contact}
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Hero Header (Clean & Minimalist) -->
+      <header class="max-w-xl pt-10 sm:pt-14">
+        <p class="text-xs font-bold tracking-widest text-mint-accent uppercase">
+          Kontak
         </p>
-        {whatsapp ? (
-          <a
-            href={whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-6 inline-flex rounded-xl bg-mint-accent px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint-accent-dark"
-          >
-            Chat WhatsApp
-          </a>
-        ) : (
-          <p class="mt-6 text-sm text-muted-text">WhatsApp belum tersedia.</p>
-        )}
-      </article>
+        <h1 class="mt-2 font-serif text-3xl leading-[1.15] text-dark-text sm:text-4xl lg:text-[42px]">
+          Mari terhubung dengan Flora.
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-muted-text sm:text-base">
+          Punya pertanyaan seputar ketersediaan stok, rekomendasi tanaman untuk
+          ruangan Anda, atau ingin memesan paket kado? Tim botani kami siap
+          membantu.
+        </p>
+      </header>
+
+      <!-- 2-Column Minimalist Layout -->
+      <section class="mt-12 grid grid-cols-1 items-start gap-8 sm:mt-16 lg:grid-cols-12 lg:gap-10">
+        <!-- Left: WhatsApp Direct Card -->
+        <div class="flex flex-col gap-5 lg:col-span-5">
+          <div class="rounded-3xl border border-dark-text/8 bg-[#f8faf9] p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full border border-dark-text/5 bg-white px-3 py-1 text-xs font-semibold text-mint-accent shadow-xs">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#25D366]"></span>
+                Respons Cepat
+              </span>
+              <WhatsAppIcon class="h-6 w-6 text-mint-accent" />
+            </div>
+
+            <div class="mt-6">
+              <p class="text-xs font-bold tracking-wider text-dark-text/60 uppercase">
+                WhatsApp Resmi
+              </p>
+              <p class="mt-1 text-xl font-bold tracking-wide text-dark-text sm:text-2xl">
+                +62 858-6284-3947
+              </p>
+            </div>
+
+            {whatsappGeneral ? (
+              <a
+                href={whatsappGeneral}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] py-3 text-xs font-bold text-white shadow-md shadow-[#25D366]/20 transition hover:bg-[#20ba5a] active:scale-95"
+              >
+                <WhatsAppIcon class="h-4 w-4 shrink-0" />
+                Mulai Chat di WhatsApp
+              </a>
+            ) : null}
+
+            <div class="mt-6 space-y-2.5 border-t border-dark-text/8 pt-5 text-xs text-muted-text">
+              <div class="flex items-center gap-2">
+                <Icon
+                  name="lucide:clock"
+                  class="h-3.5 w-3.5 shrink-0 text-mint-accent"
+                  aria-hidden="true"
+                />
+                <span>Jam Layanan: {site.serviceHours}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <Icon
+                  name="lucide:truck"
+                  class="h-3.5 w-3.5 shrink-0 text-mint-accent"
+                  aria-hidden="true"
+                />
+                <span>{site.delivery}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Badges (Minimalist) -->
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="flex items-center gap-2.5 rounded-2xl border border-dark-text/8 bg-[#f8faf9] p-3.5">
+              <Icon
+                name="lucide:shield-check"
+                class="h-4 w-4 shrink-0 text-mint-accent"
+                aria-hidden="true"
+              />
+              <span class="font-medium text-dark-text">Garansi Tiba Segar</span>
+            </div>
+            <div class="flex items-center gap-2.5 rounded-2xl border border-dark-text/8 bg-[#f8faf9] p-3.5">
+              <Icon
+                name="lucide:package-check"
+                class="h-4 w-4 shrink-0 text-mint-accent"
+                aria-hidden="true"
+              />
+              <span class="font-medium text-dark-text">Pot & Media Siap</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quick Topics -->
+        <div class="lg:col-span-7">
+          <p class="text-xs font-bold tracking-wider text-dark-text/70 uppercase">
+            Pilih Kebutuhan Konsultasi
+          </p>
+          <div class="mt-4 space-y-3">
+            {quickTopics.map((topic) => (
+              <a
+                href={topic.href ?? routes.contact}
+                target={topic.href ? "_blank" : undefined}
+                rel={topic.href ? "noopener noreferrer" : undefined}
+                class="group flex items-center justify-between rounded-2xl border border-dark-text/8 bg-[#f8faf9] p-4 transition hover:border-mint-accent/30 hover:bg-white hover:shadow-md sm:p-5"
+              >
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-dark-text/5 bg-white text-mint-accent shadow-xs transition group-hover:bg-mint-accent group-hover:text-white">
+                    <Icon
+                      name={topic.icon}
+                      class="h-5 w-5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="text-sm font-bold text-dark-text transition group-hover:text-mint-accent">
+                        {topic.title}
+                      </h2>
+                      <span class="rounded-full bg-mint-accent/10 px-2 py-0.5 text-[10px] font-semibold text-mint-accent">
+                        {topic.badge}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs leading-relaxed text-muted-text">
+                      {topic.desc}
+                    </p>
+                  </div>
+                </div>
+                <Icon
+                  name="lucide:arrow-right"
+                  class="ml-3 h-4 w-4 shrink-0 text-dark-text/40 transition group-hover:translate-x-1 group-hover:text-mint-accent"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-mint-accent/15 bg-[#f4f8f6] p-4 text-xs text-muted-text">
+            <p class="leading-relaxed">
+              💡 <strong class="text-dark-text">Catatan Botani:</strong> Setiap
+              tanaman dari Flora didampingi konsultasi perawatan gratis seumur
+              hidup. Cukup kirim foto kondisi tanaman Anda jika butuh bantuan.
+            </p>
+          </div>
+        </div>
+      </section>
     </Container>
   </main>
 </MainLayout>

@@ -21,6 +21,7 @@
 @layer base {
   html {
     overflow-x: hidden;
+    scrollbar-gutter: stable;
   }
 
   body {

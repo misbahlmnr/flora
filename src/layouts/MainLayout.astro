@@ -8,9 +8,14 @@ import { site } from "../lib/site";
 interface Props {
   title: string;
   description?: string;
+  bodyClass?: string;
 }
 
-const { title, description = site.description } = Astro.props;
+const {
+  title,
+  description = site.description,
+  bodyClass = "bg-mint-bg",
+} = Astro.props;
 const documentTitle = `${title} — ${site.name}`;
 ---
 
@@ -30,7 +35,12 @@ const documentTitle = `${title} — ${site.name}`;
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-mint-bg font-sans text-dark-text antialiased selection:bg-mint-accent selection:text-white">
+  <body
+    class:list={[
+      "min-h-screen font-sans text-dark-text antialiased selection:bg-mint-accent selection:text-white",
+      bodyClass,
+    ]}
+  >
     <Header />
     <slot />
     <Footer />

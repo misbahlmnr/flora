@@ -1,0 +1,142 @@
+---
+import { Icon } from "astro-icon/components";
+import Container from "../ui/Container.astro";
+
+const faqs = [
+  {
+    q: "Apakah pengiriman tanaman aman ke luar kota?",
+    a: "Sangat aman! Media tanam dikunci rapat dengan pelindung anti-tumpah, pot disangga secara kokoh, dan dedaunan dilindungi sleeve khusus sehingga tanaman tiba dalam kondisi segar prima di alamat tujuan Anda.",
+  },
+  {
+    q: "Bagaimana jika tanaman rusak atau layu saat sampai?",
+    a: "Flora memberikan Garansi Tiba Segar 100%. Jika ada kerusakan selama perjalanan, cukup kirimkan foto unboxing ke tim kami lewat WhatsApp dan kami siap mengirimkan tanaman pengganti atau solusi terbaik untuk Anda.",
+  },
+  {
+    q: "Apakah tanaman sudah termasuk pot dan media tanam?",
+    a: "Ya, seluruh tanaman di Flora sudah tertanam rapi di dalam pot (keramik atau terracotta berpori) lengkap dengan media tanam bernutrisi seimbang. Begitu paket dibuka, tanaman siap langsung Anda pajang.",
+  },
+  {
+    q: "Bagaimana memilih tanaman yang tepat untuk pemula?",
+    a: "Untuk pemula, kami sangat menyarankan varietas sukulen, Sansevieria (Dracaena Trifasciata), atau Kaktus. Tanaman ini sangat toleran, hanya butuh disiram 1-2 minggu sekali, dan tetap tumbuh baik di ruangan ber-AC.",
+  },
+  {
+    q: "Apakah bisa memesan kado tanaman dengan kartu ucapan custom?",
+    a: "Tentu bisa! Kami menyediakan opsi kemasan kado rapi dan kartu ucapan khusus. Anda bisa menitipkan pesan ucapan saat melakukan pemesanan lewat WhatsApp.",
+  },
+  {
+    q: "Bagaimana cara konsultasi jika daun tanaman menguning?",
+    a: "Cukup foto tanaman Anda dan kirimkan ke WhatsApp Flora melalui tombol chat di pojok layar. Tim botani kami siap mendampingi perawatan Anda secara gratis seumur hidup.",
+  },
+];
+---
+
+<section class="border-t border-dark-text/8 bg-[#fafcfb] py-20 sm:py-24">
+  <Container>
+    <div class="mx-auto max-w-3xl">
+      <!-- Section Header -->
+      <div class="text-center">
+        <p class="text-xs font-bold tracking-widest text-mint-accent uppercase">
+          FAQ & Bantuan
+        </p>
+        <h2 class="mt-2 font-serif text-3xl text-dark-text sm:text-4xl lg:text-[42px]">
+          Pertanyaan yang Sering Diajukan
+        </h2>
+        <p class="mt-3 text-xs text-muted-text sm:text-sm">
+          Jawaban lengkap seputar pemilihan tanaman, pot, jaminan pengiriman,
+          dan panduan rawat di Flora.
+        </p>
+      </div>
+
+      <!-- Accordion List -->
+      <div class="mt-12 space-y-3.5" data-faq-accordion>
+        {faqs.map((faq, index) => (
+          <div class="faq-item rounded-2xl border border-dark-text/8 bg-white transition-all duration-200">
+            <button
+              type="button"
+              class="faq-trigger flex w-full cursor-pointer items-center justify-between p-5 text-left select-none sm:p-6"
+              aria-expanded={index === 0 ? "true" : "false"}
+            >
+              <span class="text-sm font-bold text-dark-text sm:text-base">
+                {faq.q}
+              </span>
+              <span class="faq-icon ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dark-text/8 bg-[#f8faf9] text-mint-accent transition-transform duration-300">
+                <Icon
+                  name="lucide:chevron-down"
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+
+            <div
+              class:list={[
+                "faq-content grid transition-all duration-300 ease-in-out",
+                index === 0 ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+              ]}
+            >
+              <div class="overflow-hidden px-5 sm:px-6">
+                <p class="pb-5 text-xs leading-relaxed text-muted-text sm:pb-6 sm:text-sm">
+                  {faq.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .faq-item.is-active {
+    border-color: color-mix(in srgb, var(--color-mint-accent) 35%, transparent);
+    box-shadow: 0 4px 20px -5px rgba(35, 130, 98, 0.08);
+  }
+  .faq-item.is-active .faq-icon {
+    transform: rotate(180deg);
+    background-color: var(--color-mint-accent);
+    color: #fff;
+    border-color: var(--color-mint-accent);
+  }
+</style>
+
+<script>
+  function initFaqAccordion() {
+    const root = document.querySelector("[data-faq-accordion]");
+    if (!(root instanceof HTMLElement)) return;
+    if (root.dataset.ready === "true") return;
+    root.dataset.ready = "true";
+
+    const items = root.querySelectorAll<HTMLElement>(".faq-item");
+
+    items.forEach((item, idx) => {
+      const trigger = item.querySelector<HTMLButtonElement>(".faq-trigger");
+      const content = item.querySelector<HTMLElement>(".faq-content");
+      if (!trigger || !content) return;
+
+      if (idx === 0) {
+        item.classList.add("is-active");
+      }
+
+      trigger.addEventListener("click", () => {
+        const isOpen = item.classList.contains("is-active");
+
+        // Toggle clicked item
+        if (isOpen) {
+          item.classList.remove("is-active");
+          trigger.setAttribute("aria-expanded", "false");
+          content.classList.remove("grid-rows-[1fr]");
+          content.classList.add("grid-rows-[0fr]");
+        } else {
+          item.classList.add("is-active");
+          trigger.setAttribute("aria-expanded", "true");
+          content.classList.remove("grid-rows-[0fr]");
+          content.classList.add("grid-rows-[1fr]");
+        }
+      });
+    });
+  }
+
+  initFaqAccordion();
+  document.addEventListener("astro:page-load", initFaqAccordion);
+</script>

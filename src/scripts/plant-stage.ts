@@ -67,7 +67,8 @@ export function stageFrames(
       }
 
       const slot = position - 1;
-      const left = metrics.thumbStart + slot * (metrics.thumbWidth + metrics.gap);
+      const left =
+        metrics.thumbStart + slot * (metrics.thumbWidth + metrics.gap);
       const imageHeight = metrics.thumbHeight * 0.78;
 
       return {
