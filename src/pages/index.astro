@@ -10,8 +10,8 @@ const plants = (await getProducts()).slice(0, 5);
 ---
 
 <MainLayout title={pageTitles.home} description={site.description}>
-  <main>
-    <div class="bg-mint-bg pb-16">
+  <main class="overflow-x-clip">
+    <div class="bg-mint-bg pb-16 overflow-x-clip">
       <Container>
         <section class="mt-8 sm:mt-11 sm:pl-[19rem] lg:mt-14 lg:pl-[25%]">
           <div class="grid grid-cols-1 items-start gap-5 md:grid-cols-12 md:gap-8">

@@ -8,7 +8,10 @@ const whatsappUrl = whatsappHref(site.whatsappMessage) ?? routes.contact;
 const isExternalWhatsapp = whatsappUrl.startsWith("http");
 ---
 
-<div class="pointer-events-none fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+<div
+  class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6"
+  style="bottom: max(1rem, env(safe-area-inset-bottom, 1rem)); right: max(1rem, env(safe-area-inset-right, 1rem));"
+>
   <button
     type="button"
     id="scroll-to-top"
@@ -27,7 +30,7 @@ const isExternalWhatsapp = whatsappUrl.startsWith("http");
     rel={isExternalWhatsapp ? "noopener noreferrer" : undefined}
     aria-label="Chat kami via WhatsApp"
     title="Chat kami via WhatsApp"
-    class="group pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:scale-105 hover:bg-[#20ba5a] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 active:scale-95 sm:h-12 sm:w-12"
+    class="group pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/35 transition-all duration-200 hover:scale-105 hover:bg-[#20ba5a] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 active:scale-95"
   >
     <svg
       viewBox="0 0 24 24"
@@ -70,7 +73,12 @@ const isExternalWhatsapp = whatsappUrl.startsWith("http");
     }
 
     const updateVisibility = () => {
-      const isVisible = window.scrollY > 300;
+      const scrollY =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      const isVisible = scrollY > 200;
       scrollButton.classList.toggle("is-visible", isVisible);
       scrollButton.classList.toggle("opacity-100", isVisible);
       scrollButton.classList.toggle("translate-y-0", isVisible);
@@ -98,10 +106,14 @@ const isExternalWhatsapp = whatsappUrl.startsWith("http");
         const prefersReduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReduced ? "auto" : "smooth",
-        });
+        try {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReduced ? "auto" : "smooth",
+          });
+        } catch {
+          window.scrollTo(0, 0);
+        }
       });
     }
   }
