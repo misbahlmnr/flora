@@ -18,7 +18,18 @@ function isCurrent(href: string) {
 }
 ---
 
-<header class="relative z-50 pt-3 sm:pt-4">
+<header id="site-header" class="sticky top-0 z-50 py-2 sm:py-2">
+  <!--
+    Background shown once the page is scrolled. Kept on a separate layer on
+    purpose: backdrop-filter on <header> itself would trap the fixed mobile
+    drawer inside the header box.
+  -->
+  <div
+    id="header-bg"
+    class="pointer-events-none absolute inset-0 -z-10 border-b border-dark-text/8 bg-white/85 shadow-[0_6px_20px_-12px_rgba(0,0,0,0.18)] backdrop-blur-md"
+    aria-hidden="true"
+  ></div>
+
   <Container>
     <div class="flex items-center justify-between py-2">
       <!-- Logo using local font (Luna ITC) -->
@@ -148,6 +159,15 @@ function isCurrent(href: string) {
     transform: translateY(-8px) rotate(-45deg);
   }
 
+  /* Sticky header background: appears as soon as the page is scrolled */
+  #header-bg {
+    opacity: 0;
+    transition: opacity 0.25s ease-in-out;
+  }
+  #site-header.is-scrolled #header-bg {
+    opacity: 1;
+  }
+
   /* Drawer Container & Backdrop */
   #mobile-drawer-layer {
     visibility: hidden;
@@ -180,6 +200,7 @@ function isCurrent(href: string) {
 
   @media (prefers-reduced-motion: reduce) {
     .bar,
+    #header-bg,
     #mobile-drawer-layer,
     #mobile-drawer-backdrop,
     #mobile-drawer-panel {
@@ -215,12 +236,16 @@ function isCurrent(href: string) {
 
       if (scrollLockTimeout) clearTimeout(scrollLockTimeout);
 
+      // Lock scroll on <html>, not <body>: since html/body use overflow-x: clip,
+      // overflow:hidden on body turns it into its own scroll container, which
+      // breaks the sticky header (it jumps off-screen while the drawer is open).
+      const root = document.documentElement;
       if (open) {
-        document.body.classList.add("overflow-hidden");
+        root.classList.add("overflow-hidden");
       } else {
         // Unlock scroll after closing slide animation finishes
         scrollLockTimeout = setTimeout(() => {
-          document.body.classList.remove("overflow-hidden");
+          root.classList.remove("overflow-hidden");
         }, 350);
       }
     }
@@ -252,6 +277,16 @@ function isCurrent(href: string) {
     });
   }
 
+  function updateHeaderBackground() {
+    const header = document.getElementById("site-header");
+    header?.classList.toggle("is-scrolled", window.scrollY > 0);
+  }
+
   initHeaderMenu();
-  document.addEventListener("astro:page-load", initHeaderMenu);
+  updateHeaderBackground();
+  window.addEventListener("scroll", updateHeaderBackground, { passive: true });
+  document.addEventListener("astro:page-load", () => {
+    initHeaderMenu();
+    updateHeaderBackground();
+  });
 </script>

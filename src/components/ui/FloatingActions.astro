@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import { routes } from "../../lib/routes";
 import { site } from "../../lib/site";
 import { whatsappHref } from "../../utils/whatsapp";
@@ -12,18 +11,6 @@ const isExternalWhatsapp = whatsappUrl.startsWith("http");
   class="pointer-events-none fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6"
   style="bottom: max(1rem, env(safe-area-inset-bottom, 1rem)); right: max(1rem, env(safe-area-inset-right, 1rem));"
 >
-  <button
-    type="button"
-    id="scroll-to-top"
-    aria-label="Kembali ke atas"
-    title="Kembali ke atas"
-    aria-hidden="true"
-    tabindex="-1"
-    class="pointer-events-none flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-dark-text/10 bg-white/95 text-dark-text opacity-0 shadow-lg backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-mint-accent focus-visible:ring-2 focus-visible:ring-mint-accent focus-visible:ring-offset-2 active:scale-95 sm:h-12 sm:w-12"
-  >
-    <Icon name="lucide:arrow-up" class="h-5 w-5" aria-hidden="true" />
-  </button>
-
   <a
     href={whatsappUrl}
     target={isExternalWhatsapp ? "_blank" : undefined}
@@ -52,72 +39,3 @@ const isExternalWhatsapp = whatsappUrl.startsWith("http");
     </svg>
   </a>
 </div>
-
-<style>
-  @media (prefers-reduced-motion: reduce) {
-    #scroll-to-top {
-      transition: none;
-    }
-  }
-</style>
-
-<script>
-  let activeUpdate: (() => void) | null = null;
-  let hasScrollListener = false;
-
-  function initFloatingActions() {
-    const scrollButton = document.getElementById("scroll-to-top");
-    if (!(scrollButton instanceof HTMLButtonElement)) {
-      activeUpdate = null;
-      return;
-    }
-
-    const updateVisibility = () => {
-      const scrollY =
-        window.scrollY ||
-        document.documentElement.scrollTop ||
-        document.body.scrollTop ||
-        0;
-      const isVisible = scrollY > 200;
-      scrollButton.classList.toggle("is-visible", isVisible);
-      scrollButton.classList.toggle("opacity-100", isVisible);
-      scrollButton.classList.toggle("translate-y-0", isVisible);
-      scrollButton.classList.toggle("pointer-events-auto", isVisible);
-      scrollButton.classList.toggle("opacity-0", !isVisible);
-      scrollButton.classList.toggle("translate-y-3", !isVisible);
-      scrollButton.classList.toggle("pointer-events-none", !isVisible);
-      scrollButton.setAttribute("aria-hidden", String(!isVisible));
-      scrollButton.tabIndex = isVisible ? 0 : -1;
-    };
-
-    activeUpdate = updateVisibility;
-    updateVisibility();
-
-    if (!hasScrollListener) {
-      window.addEventListener("scroll", () => activeUpdate?.(), {
-        passive: true,
-      });
-      hasScrollListener = true;
-    }
-
-    if (scrollButton.dataset.ready !== "true") {
-      scrollButton.dataset.ready = "true";
-      scrollButton.addEventListener("click", () => {
-        const prefersReduced = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-        try {
-          window.scrollTo({
-            top: 0,
-            behavior: prefersReduced ? "auto" : "smooth",
-          });
-        } catch {
-          window.scrollTo(0, 0);
-        }
-      });
-    }
-  }
-
-  initFloatingActions();
-  document.addEventListener("astro:page-load", initFloatingActions);
-</script>
